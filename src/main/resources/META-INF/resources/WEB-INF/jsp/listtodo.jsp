@@ -10,8 +10,6 @@
 			<table class="table">
 				<thead>
 					<tr>
-						<th>id</th>
-						<th>username</th>
 						<th>Description</th>
 						<th>Target date</th>
 						<th>Is Done?</th>
@@ -20,8 +18,6 @@
 				<tbody>
 					<c:forEach items="${todos}" var="todo">
 						<tr>
-							<td>${todo.id}</td>
-							<td>${todo.username}</td>
 							<td>${todo.description}</td>
 							<td>${todo.targetdate}</td>
 							<td>${todo.done}</td>

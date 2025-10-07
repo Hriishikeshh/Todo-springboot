@@ -46,7 +46,7 @@ public class TodoController {
 			return "addtodo";
 		}
 		String username=(String)model.get("name");
-		todoservice.addtodo(username,todo.getDescription(),LocalDate.now().plusWeeks(5),false);
+		todoservice.addtodo(username,todo.getDescription(),todo.getTargetdate(),false);
 		return "redirect:list-todos";
 	}
 	
@@ -60,13 +60,13 @@ public class TodoController {
 	public String showtodopage(@RequestParam int id,ModelMap model) {
 		Todo todo=todoservice.findbyid(id);
 		model.addAttribute("todo",todo);
-		return "redirect:add-todo";
+		return "addtodo";
 	}
 	
 	@RequestMapping(value="update-todo",method=RequestMethod.POST)
 	public String updatetodo(ModelMap model,@Valid Todo todo, BindingResult result) {
 		if(result.hasErrors()) {
-			return "todo";
+			return "addtodo";
 		}
 		todoservice.updatetodo(todo);
 		return "redirect:list-todos";
